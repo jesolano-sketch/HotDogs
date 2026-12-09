@@ -1,0 +1,227 @@
+<!--Juan Emiliano Solano Caltempa-->
+<!--Asignatura: Programación y desarrollo de aplicaciones web-->
+<!--=========================================================-->
+                 <!--ENTREGABLE 4 Y 5-->
+<!--=========================================================-->
+                   <!--ENTREGABLE 4-->
+<!--=========================================================-->
+                <!--Fecha: 04 de Diciembre-->
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+  <meta name="description" content="Venta de HotDogs en linea y emtregas a domicilio">
+  <meta name="author" content="Juan Emiliano Solano Caltempa">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>HOT DOGS</title>
+
+<!--Enlaces para el tipo de la letra-->
+
+<!--Enlace para el estilo de los iconos-->
+
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<!--Enlaces para estilo, es decir el style.css-->
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<!--========================INICIO DEL BODY======================-->
+<body>
+
+<!--Encabezado y barra de navegación-->
+  <header class="site-header" id="inicio-LLOVAL">
+   <!--Aquí va el logo de mi negocio-->
+   <div class="container header-LLOVAL">
+      <a href="#inicio" class="logo-HotDog">
+        <img src="img/LogoHotDog.png" alt="Logo de Hot Dogs">
+      </a>
+
+<!--Aquí van las opciones de navegación-->
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="main-nav__link" href="#inicio">Inicio</a>
+      <a class="main-nav__link" href="#productos">Productos</a>
+      <a class="main-nav__link" href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- MODAL para pantallas pequeñas -->
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+    </div>
+  </header>
+
+
+<!-- Menú desplegable móvil. para el modal. -->
+  <nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main>
+
+    <section class="intro" aria-labelledby="intro-title" id="inicio">
+      <h1 class="intro-title" id="intro-title">CONECTANDO<br><span>CON PROPÓSITO</span></h1>
+      <p class="intro-description">Descubre el potencial de nuestros sabores únicos</p>
+    </section>
+
+
+
+<!--SECCION HERO: VIDEO Y LAS 2 IMAGENES-->
+
+<section class="gallery" aria-label="Galería principal">
+
+<!--AQUÍ VA EL VIDEO Y LAS 2 IMAGENES-->
+
+<!--  IMAGEN 1-->
+    <article class="media-card"> 
+        <!-- Reemplaza trayectoria.jpg por el nombre de tu fotografía. -->
+<img
+          class="media-card_media media-card_image"
+          src="img/Hero1.png"
+          alt="Foto xxxxx"
+          loading="lazy">
+
+
+
+
+        <div class="media-card__shade" aria-hidden="true"></div>
+
+
+
+
+        <div class="media-card__content">
+          <p class="media-card__number"> TRAYECTORIA</p>
+          <h2 class="media-card__title">EL CAMINO<br>RECORRIDO</h2>
+          <a class="media-card__link" href="#contacto">Conocer más <span aria-hidden="true">↗️</span></a>
+        </div>
+      </article>
+
+      <article class="media-card media-cardvideo" data-video-card>
+        <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4  -->
+        <video
+          class="media-card media-card-video"
+          data-hover-video
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="VIDEO (2).mp4"
+          aria-label="Video de presentación">
+          <source src="img/HotDogHero.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+
+
+
+
+        <!-- Capa oscura que permite leer el texto sobre el video -->
+        <div class="media-card__shade" aria-hidden="true"></div>
+
+
+
+
+        <!-- Texto que aparece sobre el panel -->
+        <div class="media-card__content">
+          <p class="media-card__number"> TECHIY</p>
+          <h2 class="media-card__title">MÁS ALLÁ<br>QUE TECNOLOGÍA</h2>
+          <a class="media-card__link" href="#contacto">Descubrir <span aria-hidden="true">↗️</span></a>
+        </div>
+
+
+
+
+        <!-- Control visible en pantallas táctiles y accesible con teclado -->
+        <button class="video-toggle" type="button" data-video-toggle aria-label="Reproducir video" aria-pressed="false">
+          <span class="video-toggle__icon" data-toggle-icon aria-hidden="true">▶️</span>
+          <span class="video-toggle__text" data-toggle-text>Reproducir video</span>
+        </button>
+      </article>
+
+      <!-- IMAGEN 2 -->
+    <article class="media-card">
+        <!-- Reemplaza proyectos.jpg por el nombre de tu fotografía. -->
+        <img
+          class="media-card__media media-card__image"
+          src="img/Hero2.png"
+          alt="Fotografía que representa mis proyectos"
+          loading="lazy">
+        <div class="media-card__shade" aria-hidden="true"></div>
+        <div class="media-card__content">
+          <p class="media-card__number">COLORES</p>
+          <h2 class="media-card__title">EXTRAIDOS DE<br>LA NATURALEZA MEXICANA</h2>
+          <a class="media-card__link" href="#contacto">Ver proyectos <span aria-hidden="true">↗️</span></a>
+        </div>
+      </article>
+      </section>
+
+
+</main>
+
+<!--========================SECCION DEL FOOTER======================-->
+<footer class="footer-LLOVAL">
+<!--logo footer-->
+<div class="container footer-grid">
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="img/LogoHotDog.png" alt="LOGO-HotDog" width="50" height="50"/>
+    </div>
+
+    <!-- Enlaces -->
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>HISTORIA</h4>
+        <ul>
+          <li><a href="#">Conceptos</a></li> <!-- pendiente enlazar con mis proyectos-->
+          <li><a href="#">Proyectos</a></li>
+        </ul>
+      </div>
+
+
+      <div class="footer-col">
+        <h4>Sucursales</h4>
+        <ul>
+          <li><a href="https://maps.app.goo.gl/U6PJze2LASV7R9369" target="_blank" rel="noopener noreferrer">MEXICO NUEVO</a></li>
+          <li><a href="https://maps.app.goo.gl/D2M1gQGNHhkEukfQ8" target="_blank" rel="noopener noreferrer">INTERLOMAS</a></li>
+        </ul>
+      </div>
+
+
+      <div class="footer-col">
+        <h4>QUIÉNES SOMOS</h4>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#impacto">Nuestro impacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+<!-- Redes sociales -->
+  <div class="footer-social">
+    <div class="container social-icons">
+      <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+     
+    </div>
+  </div>
+  <!-- Copyright de la página-->
+ <div class="footer-bottom">
+      <div class="container">&copy; <span id="anio"></span> HotDogs</div>
+    </div>
+
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

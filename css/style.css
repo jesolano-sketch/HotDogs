@@ -1,0 +1,536 @@
+/* =====================================================*/
+/* Gael López Valdez*/
+/* 4 de diciembre 2026*/ 
+/* =====================================================*/
+/* CONFIGURACION DE ESTILO CSS PARA LLOVAL*/
+/* =====================================================*/
+/* RESET DE LOS ESTILOS */
+*{
+    margin:0;
+    padding:0;
+}
+html { 
+    scroll-behavior: smooth; 
+}
+/* Paleta de colores de LLOVAL */
+:root{
+  --marfil: #F8F6F1;
+  --beige-avena: #E9E2D8;
+  --arena: #D2C5B6;
+  --topo: #A99B8C;
+  --carbon: #302D2A;
+}
+/* ESTILO PAGINA PRINCIPAL */
+body {
+  margin: 0;
+  font-family: "Schibsted Grotesk", sans-serif; /* un tipo de letra especial */
+  color: var(--carbon);
+  background: var(--marfil);
+  overflow-x: hidden;
+}
+
+
+/* ENCABEZADO Y MENU DE NAVEGACION */
+.site-header {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 20;
+  background: var(--color-background);
+}
+
+.container { 
+    width: min(1100px, calc(100% - 2rem));
+     margin: 0 auto; }
+     
+.header-LLOVAL{
+      display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 1.5rem;
+}
+
+/*logo-IMAGEN */
+
+.logo-HotDog {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0; /* Evita que el menú aplaste el logo */
+}
+
+
+.logo-HotDog img {
+  height: 150px;       /* Ajusta entre 40px y 60px según el diseño de tu logo */
+  width: auto;     
+  max-width: 200px; 
+  object-fit: contain;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+
+.main-nav__link {
+  color: #4c80ca;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 250ms ease;
+}
+
+
+.main-nav__link:hover,
+.main-nav__link:focus-visible {
+  color: #ffffff;
+}
+
+
+/* Botón hamburguesa: se muestra solo en móvil. */
+.menu-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #3a3a3a;
+  border-radius: 50%;
+  background: transparent;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+
+.menu-toggle__line {
+  width: 16px;
+  height: 1px;
+  background: #ffffff;
+  transition: transform 200ms ease;
+}
+
+
+.menu-toggle.is-open .menu-toggle__line:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+
+.menu-toggle.is-open .menu-toggle__line:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+
+.mobile-nav {
+  position: absolute;
+  top: 84px;
+  right: var(--page-gutter);
+  z-index: 30;
+  min-width: 180px;
+  padding: 18px;
+  background: #1a1a1a;
+  border: 1px solid #353535;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+.mobile-nav[hidden] {
+  display: none;
+}
+
+
+.mobile-nav a {
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.intro {
+  padding: clamp(48px, 8vh, 90px) var(--page-gutter) 38px;
+  text-align: center;
+}
+
+
+
+
+.intro-eyebrow,
+.contact-eyebrow {
+  margin-bottom: 18px;
+  color: var(--color-muted);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+
+
+
+.intro-title {
+  font-size: clamp(38px, 6vw, 78px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -3px;
+  
+}
+
+
+
+
+.intro-title span {
+  color: #777777;
+}
+
+
+
+
+.intro-description {
+  max-width: 520px;
+  margin: 20px auto 0;
+  color: var(--verde);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ================================ CONFIGURACION VIDEO Y LAS 2 IMAGENS DEL HERO ================================ */
+
+.gallery video,
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.gallery {
+  width: 100%;
+  padding: 0 var(--page-gutter);
+  display: grid;
+  /* El panel de video es un poco más ancho que las dos imágenes. */
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+
+/* Cada tarjeta funciona como una ventana visual. */
+.media-card {
+  min-width: 0;
+  height: clamp(440px, 65vw, 690px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-panel);
+}
+
+
+/* Imagen o video ocupan todo el espacio de la tarjeta. */
+.media-card__media {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  /* Estado inicial: desaturado y un poco oscuro. */
+  filter: grayscale(100%) brightness(0.62) contrast(0.95);
+  transform: scale(1.015);
+  transition:
+    filter 700ms ease,
+    transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+
+/* Capa gris/negra encima de la fotografía para crear el aspecto cinematográfico. */
+.media-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.04) 5%,
+    rgba(0, 0, 0, 0.12) 42%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+  opacity: 0.92;
+  transition: opacity 600ms ease;
+}
+
+
+/* Texto y enlaces se sitúan por encima de la capa oscura. */
+.media-card__content {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 30px;
+  left: 24px;
+  transition: transform 500ms ease;
+}
+
+
+.media-card__number {
+  margin-bottom: 14px;
+  color: #d0d0d0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+
+.media-card__title {
+  color: #ffffff;
+  font-size: clamp(21px, 2.2vw, 35px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+
+
+.media-card__link {
+  width: fit-content;
+  margin-top: 22px;
+  padding-bottom: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  transition: gap 250ms ease, border-color 250ms ease;
+}
+
+
+.media-card__link:hover,
+.media-card__link:focus-visible {
+  gap: 25px;
+  border-color: #ffffff;
+}
+
+
+.media-card__link span {
+  font-size: 16px;
+  line-height: 0.8;
+}
+
+
+/* --------------------------------------------------------- EFECTO HOVER: RECUPERAR COLOR Y ACERCAR LA IMAGEN --------------------------------------------------------- */
+.media-card:hover .media-card__media,
+.media-card:focus-within .media-card__media,
+.media-card.is-playing .media-card__media {
+  filter: grayscale(0%) brightness(1) contrast(1);
+  transform: scale(1.07);
+}
+
+
+.media-card:hover .media-card__shade,
+.media-card:focus-within .media-card__shade,
+.media-card.is-playing .media-card__shade {
+  opacity: 0.72;
+}
+
+
+.media-card:hover .media-card__content,
+.media-card:focus-within .media-card__content {
+  transform: translateY(-5px);
+}
+
+
+/* ========================================================= BOTÓN DE REPRODUCCIÓN DEL VIDEO ========================================================= */
+.video-toggle {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  right: 20px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  display: none;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 200ms ease;
+}
+
+
+.video-toggle:hover,
+.video-toggle:focus-visible {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+
+.video-toggle__icon {
+  font-size: 10px;
+}
+
+
+.video-toggle__text {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* En equipos que no tienen hover, el botón se muestra siempre. */
+@media (hover: none), (pointer: coarse) {
+  .video-toggle {
+    display: inline-flex;
+  }
+}
+
+
+/* También se muestra al navegar con teclado. */
+.media-card-video:focus-within .video-toggle {
+  display: inline-flex;
+}
+
+  
+/* === FOOTER === */
+.site-footer {
+  background: var(--text-light);
+  color: var(--text-dark);
+  padding: 2rem 0 1rem;
+  margin-top: 4rem;
+  font-family: "Indie Flower", 'cursive';
+}
+
+
+.footer-LLOVAL {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 3rem 0 2rem;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(122, 79, 217, 0.1);
+}
+
+
+.footer-logo img {
+  max-width: 180px;
+  filter: drop-shadow(0 0 3px rgba(122, 79, 217, 0.1));
+}
+
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+
+.footer-col h4 {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--violet);
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+}
+
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+.footer-col li {
+  margin-bottom: 0.3rem;
+}
+
+
+.footer-col a {
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+
+.footer-col a:hover {
+  color: var(--orange-light);
+}
+
+
+.footer-social {
+  padding: 1.5rem 0;
+}
+
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+
+.social-icons a {
+  color: var(--violet);
+  border: 1.5px solid var(--violet);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+
+.social-icons a:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: rgba(255, 107, 60, 0.1);
+  transform: scale(1.05);
+}
+
+
+.footer-bottom {
+  border-top: 1px solid rgba(122, 79, 217, 0.1);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background:fixed
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-grid {
+    flex-direction:column;
+    text-align:center;
+    align-items:center;
+  }
+}
+
+
+
+
+  .footer-links {
+    align-items:center;
+    gap:1.5rem;
+  }
+  
+  .footer-col h4 {
+    margin-bottom:0.3rem;
+  }
