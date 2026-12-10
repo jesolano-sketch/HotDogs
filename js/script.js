@@ -127,3 +127,5 @@ videoCards.forEach((card) => {
   });
 });
 
+
+
