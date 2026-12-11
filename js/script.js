@@ -128,4 +128,82 @@ videoCards.forEach((card) => {
 });
 
 
+// Menu de Hot Dogs //
+
+const menuHotDogs = [
+    {
+      id: 1,
+      nombre: "HotDog Clasico",
+      categoria: "HotDog Individuales",
+      image: "img/HotDog1.png",
+      etiqueta: "HotDog Clasico",
+      descripcion: "Carne artesanal a la parrilla, chile, cebolla y salsa de la casa.",
+      precio: 145
+    },
+    {
+      id: 2,
+      nombre: "Pepinillo & Tocino",
+      categoria: "HotDog Individuales",
+      image: "img/HotDog2.png",
+      etiqueta: "HotDog Pepinillos",
+      descripcion: "Doble carne jugosa, tocino crujiente, cebolla tostada y pan brioche.",
+      precio: 185
+    },
+    {
+      id: 3,
+      nombre: "Doble queso y chile",
+      categoria: "HotDog Individuales",
+      image: "img/HotDog3.png",
+      etiqueta: "HotDog Doble Queso",
+      descripcion: "Salchicha americana, doble queso, salsa tártara, pimineto y queso rallado.",
+      precio: 115
+    },
+    {
+      id: 4,
+      nombre: "HotDog cebolla y jitomate",
+      categoria: "HotDog Individuales",
+      image: "img/HotDog4.png",
+      etiqueta: "HotDog Cebolla y Jitomate",
+      descripcion: "Salchicha polaca, cebolla caramelizada y jitomate cherry.",
+      precio: 130
+    },
+    {
+      id: 5,
+      nombre: "HotDog cebollin",
+      categoria: "HotDog Individuales",
+      image: "img/HotDog5.png",
+      etiqueta: "HotDog Cebollin",
+      descripcion: "Crujientes cebollas doradas con sal de mar y cebollin de ajo rostizado.",
+      precio: 90
+    },
+    {
+      id: 6,
+      nombre: "HotDog aros de cebolla y tocino",
+      categoria: "HotDog Individuales",
+      image: "img/HotDog6.png",
+      etiqueta: "HotDog Aros de Cebolla y Tocino",
+      descripcion: "Orden de HotDog servidos con aderezo chipotle tocino y piña .",
+      precio: 130
+    },
+
+
+    {
+      id: 7,
+      nombre: "Limonada de Coco",
+      categoria: "bebidas",
+      etiqueta: "Bebidas",
+      descripcion: "Refrescante limonada natural cremosa preparada al momento.",
+      precio: 60
+    },
+    {
+      id: 8,
+      nombre: "Malteada de Vainilla",
+      categoria: "bebidas",
+      etiqueta: "Bebidas",
+      descripcion: "Helado artesanal batido con crema chantilly.",
+      precio: 85
+    }
+  ];
+
+
 
